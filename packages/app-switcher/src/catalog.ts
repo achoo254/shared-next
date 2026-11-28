@@ -30,7 +30,6 @@ export type AppSwitcherEntryId =
 	| "tuvi"
 	| "webnhanh"
 	| "clip"
-	| "lockin"
 	| "chuanho"
 	| "tieude"
 	| "account";
@@ -153,18 +152,6 @@ export const APP_SWITCHER_CATALOG: readonly AppSwitcherCatalogEntry[] = [
 			"zh-CN": "用模板制作竖屏短视频。",
 		},
 		hostTemplate: "clip.{domain}",
-		path: "/",
-		group: "fun",
-	},
-	{
-		id: "lockin",
-		label: same("Lockin"),
-		description: {
-			en: "Lock in plans through one link.",
-			vi: "Chốt kèo bằng một link.",
-			"zh-CN": "用一个链接敲定计划。",
-		},
-		hostTemplate: "lockin.{domain}",
 		path: "/",
 		group: "fun",
 	},

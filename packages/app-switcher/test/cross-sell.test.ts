@@ -25,7 +25,6 @@ describe("crossSellSuggestion", () => {
 			tunelo: "webnhanh",
 			tuvi: "clip",
 			clip: "tuvi",
-			lockin: "webnhanh",
 			chuanho: "tuvi",
 			kb: "webnhanh",
 		});
@@ -54,17 +53,17 @@ describe("crossSellHref", () => {
 	it("tags a link, replacing the tags it had", () => {
 		expect(
 			crossSellHref(
-				"https://lockin.hoandat.com/?utm_source=x&page=2",
+				"https://clip.hoandat.com/?utm_source=x&page=2",
 				"tuvi",
 				"welcome",
 			),
 		).toBe(
-			"https://lockin.hoandat.com/?utm_source=cross_sell&page=2&utm_medium=welcome&utm_campaign=tuvi",
+			"https://clip.hoandat.com/?utm_source=cross_sell&page=2&utm_medium=welcome&utm_campaign=tuvi",
 		);
 	});
 
 	it("throws on a relative link", () => {
-		expect(() => crossSellHref("/lockin", "tuvi", "welcome")).toThrow();
+		expect(() => crossSellHref("/clip", "tuvi", "welcome")).toThrow();
 	});
 });
 

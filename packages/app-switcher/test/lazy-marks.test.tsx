@@ -23,7 +23,7 @@ describe("lazy app marks", () => {
 		const links = () =>
 			Array.from(document.querySelectorAll(".sn-app-switcher__link"));
 
-		expect(links()).toHaveLength(11);
+		expect(links()).toHaveLength(10);
 		for (const link of links()) {
 			expect(link.querySelector("img")).toBeNull();
 			const placeholder = link.querySelector(".sn-app-switcher__icon");
@@ -35,7 +35,7 @@ describe("lazy app marks", () => {
 		await waitFor(() =>
 			expect(
 				document.querySelectorAll("img.sn-app-switcher__icon"),
-			).toHaveLength(11),
+			).toHaveLength(10),
 		);
 		for (const link of links()) {
 			const mark = link.querySelector("img");

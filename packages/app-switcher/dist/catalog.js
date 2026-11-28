@@ -122,18 +122,6 @@ export const APP_SWITCHER_CATALOG = [
         group: "fun",
     },
     {
-        id: "lockin",
-        label: same("Lockin"),
-        description: {
-            en: "Lock in plans through one link.",
-            vi: "Chốt kèo bằng một link.",
-            "zh-CN": "用一个链接敲定计划。",
-        },
-        hostTemplate: "lockin.{domain}",
-        path: "/",
-        group: "fun",
-    },
-    {
         id: "chuanho",
         label: same("Chùa Nhỏ"),
         description: {

@@ -57,7 +57,6 @@ describe("dist", () => {
 				"https://tunnel.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://tuvi.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://clip.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
-				"https://lockin.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://chuanho.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://kb.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://auth.hoandat.com/account?utm_source=chat&utm_medium=app_switcher",

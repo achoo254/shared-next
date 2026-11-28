@@ -77,7 +77,6 @@ describe("AppSwitcher", () => {
 			"TuneloYour tunnels in the browser.",
 			"Tử ViYour 12-palace horoscope chart and a fortune stick every day, just for fun.",
 			"ClipShort vertical videos from a template.",
-			"LockinLock in plans through one link.",
 			"Chùa NhỏTap the wooden fish, light incense, ease up on harsh words.",
 			"Knowledge BaseBilingual articles on infrastructure and software engineering to read, search and ask AI.",
 			"Manage your accountSign-in, devices and app access.",
