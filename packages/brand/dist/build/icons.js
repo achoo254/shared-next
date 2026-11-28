@@ -1,6 +1,6 @@
 /**
  * Icons drawn from the brand SVGs (chat, scribe, localman). A product with
- * pre-rendered PNG icons (miu) skips this module and passes its own list to
+ * pre-rendered PNG icons skips this module and passes its own list to
  * the web manifest.
  */
 import { createHash } from "node:crypto";

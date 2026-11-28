@@ -27,7 +27,6 @@ describe("appSwitcherLinks", () => {
 			"clip",
 			"lockin",
 			"chuanho",
-			"miu",
 			"kb",
 			"account",
 		]);
@@ -41,7 +40,6 @@ describe("appSwitcherLinks", () => {
 			"https://clip.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://lockin.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://chuanho.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://miu.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://kb.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://auth.hoandat.com/account?utm_source=localman&utm_medium=app_switcher",
 		]);
@@ -55,7 +53,6 @@ describe("appSwitcherLinks", () => {
 			"fun",
 			"fun",
 			"fun",
-			"learn",
 			"learn",
 			undefined,
 		]);
@@ -77,7 +74,6 @@ describe("appSwitcherLinks", () => {
 			"clip",
 			"lockin",
 			"chuanho",
-			"miu",
 			"kb",
 			"account",
 		]);
@@ -125,7 +121,6 @@ describe("appSwitcherLinks", () => {
 			"fun",
 			"fun",
 			"fun",
-			"learn",
 			"learn",
 			undefined,
 		]);
@@ -205,10 +200,10 @@ describe("appSwitcherLinks", () => {
 	it("rejects an app that is not in the catalog", () => {
 		expect(() =>
 			appSwitcherLinks({
-				current: "miu" as AppSwitcherAppId,
+				current: "nope" as AppSwitcherAppId,
 				domain: "hoandat.com",
 				locale: "en",
 			}),
-		).toThrow('"miu" is not a catalog app');
+		).toThrow('"nope" is not a catalog app');
 	});
 });

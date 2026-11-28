@@ -2,7 +2,7 @@
 	"name": "shared-next",
 	"private": true,
 	"type": "module",
-	"description": "Shared packages of the *-next products (chat, scribe, localman, miu-world)",
+	"description": "Shared packages of the *-next products (chat, scribe, localman)",
 	"engines": {
 		"node": ">=22.12"
 	},

@@ -58,7 +58,11 @@ export interface NameRules {
 /** A line that is all comment (`//`, `/*`, or a `*` line of a block comment). */
 const COMMENT_LINE = /^\s*(\/\/|\/\*|\*)/;
 
-/** Same pattern as miu-world-next's ESLint COLOUR_LITERAL. */
+/**
+ * A colour written as a literal: a hex code of 3, 4, 6 or 8 digits (not an
+ * HTML entity such as `&#123;`, nor part of a longer word), or a CSS colour
+ * function call (`rgb(`, `hsl(`, `oklch(`...).
+ */
 const COLOUR_LITERAL =
 	/(^|[^&\w])#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/;
 

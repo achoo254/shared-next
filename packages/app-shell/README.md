@@ -317,7 +317,7 @@ app ngay trước khung; HTML của gói không có thuộc tính `style` hay sc
 
 ## Menu tài khoản khi đã đăng nhập (`AccountMenu`, từ 0.4.0)
 
-Nút avatar + tên trên header và menu tài khoản, như top bar của Localman. Mọi app trừ Localman (bản gốc), Miu và
+Nút avatar + tên trên header và menu tài khoản, như top bar của Localman. Mọi app trừ Localman (bản gốc) và
 Tiểu Đệ dùng component này; không chép tay.
 
 ```tsx

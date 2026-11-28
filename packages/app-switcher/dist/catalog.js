@@ -3,10 +3,11 @@
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
  * root domain, given by the caller. Entries come in three groups, Tools,
- * Entertainment and Learning, each under its own heading. Tử Vi, Miu
- * World, Web Nhanh and Tiểu Đệ are listed but do not show the switcher
- * themselves. Knowledge Base (`kb`) is a main app: it can pass itself as
- * `current` once it shows the switcher.
+ * Entertainment and Learning, each under its own heading. Tử Vi, Web
+ * Nhanh and Tiểu Đệ are listed but do not show the switcher themselves.
+ * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
+ * once it shows the switcher; the Learning heading then has no app under
+ * it and is left out.
  */
 /** Locales the labels are written in. */
 export const APP_SWITCHER_LOCALES = ["en", "vi", "zh-CN"];
@@ -143,18 +144,6 @@ export const APP_SWITCHER_CATALOG = [
         hostTemplate: "chuanho.{domain}",
         path: "/",
         group: "fun",
-    },
-    {
-        id: "miu",
-        label: same("Miu World"),
-        description: {
-            en: "A 3D block world to play with friends, with maths and Vietnamese quests.",
-            vi: "Thế giới khối 3D chơi cùng bạn bè, vượt thử thách Toán và Tiếng Việt.",
-            "zh-CN": "和朋友一起玩的 3D 方块世界，闯数学和越南语关卡。",
-        },
-        hostTemplate: "miu.{domain}",
-        path: "/",
-        group: "learn",
     },
     {
         id: "kb",

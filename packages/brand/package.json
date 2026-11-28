@@ -1,6 +1,6 @@
 {
 	"name": "@achoo254/brand",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Brand config (name, colours, icons, ids, hosts) of the *-next products: schema, browser-safe loader, manifest/icon generator and product-name checker",
 	"type": "module",
 	"engines": {

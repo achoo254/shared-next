@@ -79,7 +79,6 @@ describe("AppSwitcher", () => {
 			"ClipShort vertical videos from a template.",
 			"LockinLock in plans through one link.",
 			"Chùa NhỏTap the wooden fish, light incense, ease up on harsh words.",
-			"Miu WorldA 3D block world to play with friends, with maths and Vietnamese quests.",
 			"Knowledge BaseBilingual articles on infrastructure and software engineering to read, search and ask AI.",
 			"Manage your accountSign-in, devices and app access.",
 		]);
@@ -93,6 +92,20 @@ describe("AppSwitcher", () => {
 		expect(headings).toEqual(["Tools", "Entertainment", "Learning"]);
 		expect(within(panel()).queryByText(/developers/i)).toBeNull();
 		expect(document.activeElement).toBe(links[0]);
+	});
+
+	it("leaves out the heading of a group with no other app (Learning from kb)", () => {
+		const { button } = setup({ current: "kb" });
+		fireEvent.click(button);
+		const headings = within(panel())
+			.getAllByRole("presentation")
+			.map((heading) => heading.textContent);
+		expect(headings).toEqual(["Tools", "Entertainment"]);
+		const links = within(panel()).getAllByRole("link");
+		expect(links.at(-1)?.textContent).toBe(
+			"Manage your accountSign-in, devices and app access.",
+		);
+		expect(within(panel()).queryByText(/^Knowledge Base/)).toBeNull();
 	});
 
 	it("closes on Escape and gives focus back to the button", () => {

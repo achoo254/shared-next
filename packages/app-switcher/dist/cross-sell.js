@@ -9,11 +9,10 @@ export const CROSS_SELL_FALLBACK = "webnhanh";
 export const CROSS_SELL_PAIRS = {
     tuvi: "clip",
     webnhanh: "kb",
-    miu: "chuanho",
     chat: "clip",
     clip: "tuvi",
     kb: "webnhanh",
-    chuanho: "miu",
+    chuanho: "tuvi",
 };
 function isPaired(origin) {
     return Object.hasOwn(CROSS_SELL_PAIRS, origin);

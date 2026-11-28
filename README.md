@@ -23,7 +23,7 @@ có README riêng:
   và schema không có `appIds.desktop`.
 - **Gói brand không phụ thuộc Playwright**: icon vẽ qua một renderer do sản phẩm truyền vào (Chromium mà sản phẩm đã
   cài). Entry cho trình duyệt không dùng `node:*` và không dùng Ajv (Ajv biên dịch bằng `new Function`, bị CSP chặn).
-- Phần riêng của từng sản phẩm (tên cho server Go của chat, đường dẫn Bot API, danh sách file logo của miu...) nằm ở
+- Phần riêng của từng sản phẩm (tên cho server Go của chat, đường dẫn Bot API, danh sách file logo PNG vẽ sẵn của một sản phẩm...) nằm ở
   repo sản phẩm, không nằm trong gói.
 
 ## Cách dùng trong một sản phẩm

@@ -25,11 +25,10 @@ export const CROSS_SELL_PAIRS: Readonly<
 > = {
 	tuvi: "clip",
 	webnhanh: "kb",
-	miu: "chuanho",
 	chat: "clip",
 	clip: "tuvi",
 	kb: "webnhanh",
-	chuanho: "miu",
+	chuanho: "tuvi",
 };
 
 function isPaired(origin: string): origin is keyof typeof CROSS_SELL_PAIRS {

@@ -26,8 +26,7 @@ describe("crossSellSuggestion", () => {
 			tuvi: "clip",
 			clip: "tuvi",
 			lockin: "webnhanh",
-			chuanho: "miu",
-			miu: "chuanho",
+			chuanho: "tuvi",
 			kb: "webnhanh",
 		});
 	});

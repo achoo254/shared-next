@@ -86,8 +86,9 @@ function fixture(name: ConsumerName): { root: URL; generatedDir: URL } {
 }
 
 /**
- * miu-world-next packages/brand/src/icons.ts: the logo PNGs `pnpm
- * assets:logo` renders, listed by the product (their names are its own).
+ * A product with pre-rendered logo PNGs lists them itself (their names are
+ * its own). The `miu` fixture is a frozen copy from the retired Miu World
+ * game, kept as the sample of this case (PNG icons, fullscreen manifest).
  */
 function miuManifestIcons(brand: BrandConfig): readonly ManifestIcon[] {
 	return [
