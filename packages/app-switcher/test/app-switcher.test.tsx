@@ -70,7 +70,6 @@ describe("AppSwitcher", () => {
 		expect(screen.getByRole("dialog", { name: "Apps" })).toBe(panel());
 		const links = within(panel()).getAllByRole("link");
 		expect(links.map((link) => link.textContent)).toEqual([
-			"Web NhanhSuggestedA website from a template, published at its own address.",
 			"ChatFast messaging with searchable history and bots.",
 			"Hành TrìnhYour career memory: jobs, income, skills and the years ahead.",
 			"Tiểu ĐệAn AI bot that does small writing jobs for free.",
@@ -79,11 +78,14 @@ describe("AppSwitcher", () => {
 			"Tử ViYour 12-palace horoscope chart and a fortune stick every day, just for fun.",
 			"ClipShort vertical videos from a template.",
 			"Chùa NhỏTap the wooden fish, light incense, ease up on harsh words.",
-			"Knowledge BaseBilingual articles on infrastructure and software engineering to read, search and ask AI.",
+			"Knowledge BaseSuggestedBilingual articles on infrastructure and software engineering to read, search and ask AI.",
 			"Manage your accountSign-in, devices and app access.",
 		]);
 		expect(links[0]?.getAttribute("href")).toBe(
-			"https://webnhanh.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=scribe",
+			"https://chat.hoandat.com/?utm_source=scribe&utm_medium=app_switcher",
+		);
+		expect(links[8]?.getAttribute("href")).toBe(
+			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=scribe",
 		);
 		// The apps sit under three group headings, in this order.
 		const headings = within(panel())
@@ -166,7 +168,7 @@ describe("AppSwitcher", () => {
 		const onOpen = vi.fn();
 		const { button } = setup({ onOpen });
 		fireEvent.click(button);
-		const first = within(panel()).getByRole("link", { name: /Web Nhanh/ });
+		const first = within(panel()).getByRole("link", { name: /Chat/ });
 		expect(document.activeElement).toBe(first);
 		fireEvent.click(first);
 		expect(onOpen).toHaveBeenCalledTimes(1);
@@ -228,7 +230,7 @@ describe("AppSwitcher", () => {
 			"Gợi ý",
 		);
 		expect(
-			screen.getByRole("button", { name: "Ẩn gợi ý: Web Nhanh" }),
+			screen.getByRole("button", { name: "Ẩn gợi ý: Knowledge Base" }),
 		).toBeTruthy();
 		expect(
 			container
@@ -299,7 +301,7 @@ describe("AppSwitcher suggestion", () => {
 		const { button } = setup({ current: "scribe" });
 		fireEvent.click(button);
 		expect(
-			panel().querySelector('li[data-entry="webnhanh"] .sn-app-switcher__badge')
+			panel().querySelector('li[data-entry="kb"] .sn-app-switcher__badge')
 				?.textContent,
 		).toBe("Suggested");
 	});

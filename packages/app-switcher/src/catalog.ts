@@ -3,8 +3,8 @@
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
  * root domain, given by the caller. Entries come in three groups, Tools,
- * Entertainment and Learning, each under its own heading. Tử Vi, Web
- * Nhanh and Tiểu Đệ are listed but do not show the switcher themselves.
+ * Entertainment and Learning, each under its own heading. Tử Vi and
+ * Tiểu Đệ are listed but do not show the switcher themselves.
  * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
  * once it shows the switcher; the Learning heading then has no app under
  * it and is left out.
@@ -28,7 +28,6 @@ export type AppSwitcherAppId = (typeof APP_SWITCHER_APP_IDS)[number];
 export type AppSwitcherEntryId =
 	| AppSwitcherAppId
 	| "tuvi"
-	| "webnhanh"
 	| "clip"
 	| "chuanho"
 	| "tieude"
@@ -60,18 +59,6 @@ function same(text: string): LocalizedText {
 }
 
 export const APP_SWITCHER_CATALOG: readonly AppSwitcherCatalogEntry[] = [
-	{
-		id: "webnhanh",
-		label: same("Web Nhanh"),
-		description: {
-			en: "A website from a template, published at its own address.",
-			vi: "Làm website từ mẫu có sẵn và đăng ngay ở địa chỉ riêng.",
-			"zh-CN": "用现成模板制作网站，并发布到专属地址。",
-		},
-		hostTemplate: "webnhanh.{domain}",
-		path: "/",
-		group: "tools",
-	},
 	{
 		id: "chat",
 		label: same("Chat"),

@@ -14,7 +14,7 @@ export type CrossSellAppId = Exclude<AppSwitcherEntryId, "account">;
 export const CROSS_SELL_UTM_SOURCE = "cross_sell";
 
 /** Suggested to the users of any app the table does not pair. */
-export const CROSS_SELL_FALLBACK = "webnhanh" satisfies CrossSellAppId;
+export const CROSS_SELL_FALLBACK = "kb" satisfies CrossSellAppId;
 
 /**
  * Origin app -> the one app suggested to its users. Never pairs an app with
@@ -24,10 +24,9 @@ export const CROSS_SELL_PAIRS: Readonly<
 	Partial<Record<CrossSellAppId, CrossSellAppId>>
 > = {
 	tuvi: "clip",
-	webnhanh: "kb",
 	chat: "clip",
 	clip: "tuvi",
-	kb: "webnhanh",
+	kb: "chat",
 	chuanho: "tuvi",
 };
 

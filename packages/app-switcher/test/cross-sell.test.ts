@@ -17,17 +17,16 @@ describe("crossSellSuggestion", () => {
 		expect(
 			Object.fromEntries(APP_IDS.map((id) => [id, crossSellSuggestion(id)])),
 		).toEqual({
-			webnhanh: "kb",
 			chat: "clip",
-			hanhtrinh: "webnhanh",
-			tieude: "webnhanh",
-			scribe: "webnhanh",
-			localman: "webnhanh",
-			tunelo: "webnhanh",
+			hanhtrinh: "kb",
+			tieude: "kb",
+			scribe: "kb",
+			localman: "kb",
+			tunelo: "kb",
 			tuvi: "clip",
 			clip: "tuvi",
 			chuanho: "tuvi",
-			kb: "webnhanh",
+			kb: "chat",
 		});
 	});
 

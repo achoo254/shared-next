@@ -1,17 +1,16 @@
 /** `utm_source` of every suggested link. */
 export const CROSS_SELL_UTM_SOURCE = "cross_sell";
 /** Suggested to the users of any app the table does not pair. */
-export const CROSS_SELL_FALLBACK = "webnhanh";
+export const CROSS_SELL_FALLBACK = "kb";
 /**
  * Origin app -> the one app suggested to its users. Never pairs an app with
  * itself; the fallback's own entry keeps it from suggesting itself.
  */
 export const CROSS_SELL_PAIRS = {
     tuvi: "clip",
-    webnhanh: "kb",
     chat: "clip",
     clip: "tuvi",
-    kb: "webnhanh",
+    kb: "chat",
     chuanho: "tuvi",
 };
 function isPaired(origin) {

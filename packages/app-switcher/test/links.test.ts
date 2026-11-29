@@ -18,7 +18,6 @@ describe("appSwitcherLinks", () => {
 			locale: "en",
 		});
 		expect(ids(links)).toEqual([
-			"webnhanh",
 			"chat",
 			"hanhtrinh",
 			"tieude",
@@ -31,7 +30,6 @@ describe("appSwitcherLinks", () => {
 			"account",
 		]);
 		expect(links.map((link) => link.href)).toEqual([
-			"https://webnhanh.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://chat.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://hanhtrinh.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://tieude.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
@@ -40,11 +38,10 @@ describe("appSwitcherLinks", () => {
 			"https://tuvi.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://clip.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://chuanho.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://kb.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
+			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://auth.hoandat.com/account?utm_source=localman&utm_medium=app_switcher",
 		]);
 		expect(links.map((link) => link.group)).toEqual([
-			"tools",
 			"tools",
 			"tools",
 			"tools",
@@ -65,7 +62,6 @@ describe("appSwitcherLinks", () => {
 			locale: "vi",
 		});
 		expect(ids(links)).toEqual([
-			"webnhanh",
 			"chat",
 			"hanhtrinh",
 			"tieude",
@@ -78,13 +74,13 @@ describe("appSwitcherLinks", () => {
 			"account",
 		]);
 		expect(links[0]?.href).toBe(
-			"https://webnhanh.example.org/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
-		);
-		expect(links[1]?.href).toBe(
 			"https://chat.example.org/?utm_source=localman&utm_medium=app_switcher",
 		);
-		expect(links[2]?.href).toBe(
+		expect(links[1]?.href).toBe(
 			"https://hanhtrinh.example.org/?utm_source=localman&utm_medium=app_switcher",
+		);
+		expect(links[8]?.href).toBe(
+			"https://kb.example.org/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 		);
 	});
 
@@ -120,7 +116,6 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
-			"tools",
 			"fun",
 			"fun",
 			"fun",
@@ -128,10 +123,10 @@ describe("appSwitcherLinks", () => {
 			undefined,
 		]);
 		expect(ids([...APP_SWITCHER_CATALOG]).slice(0, 4)).toEqual([
-			"webnhanh",
 			"chat",
 			"hanhtrinh",
 			"tieude",
+			"scribe",
 		]);
 	});
 
@@ -147,9 +142,10 @@ describe("appSwitcherLinks", () => {
 		expect(account("zh-CN")).toBe("管理你的账号");
 		const vi = appSwitcherLinks({ ...options, locale: "vi" });
 		expect(vi[0]).toMatchObject({
-			id: "webnhanh",
-			label: "Web Nhanh",
-			description: "Làm website từ mẫu có sẵn và đăng ngay ở địa chỉ riêng.",
+			id: "hanhtrinh",
+			label: "Hành Trình",
+			description:
+				"Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
 		});
 	});
 
@@ -181,7 +177,7 @@ describe("appSwitcherLinks", () => {
 			locale: "vi-VN",
 		});
 		expect(first?.description).toBe(
-			"Làm website từ mẫu có sẵn và đăng ngay ở địa chỉ riêng.",
+			"Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
 		);
 	});
 
