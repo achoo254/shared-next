@@ -8,7 +8,7 @@
 
 ## Phát hành, không deploy
 
-Repo này không có server và không phát hành lên npm (chốt 27/10/2026). Sản phẩm cài gói bằng phụ thuộc git trỏ vào tag `v<x.y.z>` của repo này. Sửa gói thì push `main`, kiểm `ci`, tạo tag mới theo README, rồi nâng tag ở sản phẩm dùng nó; không đổi tag đã phát hành. Deploy sản phẩm sau đó theo `../docs/deploy-standard.md`.
+Repo này không có server và không phát hành lên npm (chốt 27/10/2026). Sản phẩm cài gói bằng phụ thuộc git trỏ vào tag `v<x.y.z>` của repo này. Sửa gói thì push `main`, kiểm `ci` (`bash ../tools/ci-status.sh`), tạo tag mới theo README, rồi nâng tag ở sản phẩm dùng nó; không đổi tag đã phát hành. Deploy sản phẩm sau đó theo `../docs/deploy-standard.md`.
 
 ## Repo công khai
 
