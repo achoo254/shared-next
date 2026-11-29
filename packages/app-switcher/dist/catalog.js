@@ -50,6 +50,18 @@ export const APP_SWITCHER_CATALOG = [
         group: "tools",
     },
     {
+        id: "hanhtrinh",
+        label: same("Hành Trình"),
+        description: {
+            en: "Your career memory: jobs, income, skills and the years ahead.",
+            vi: "Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
+            "zh-CN": "你的职业记忆库：工作、收入、技能和未来几年的计划。",
+        },
+        hostTemplate: "hanhtrinh.{domain}",
+        path: "/",
+        group: "tools",
+    },
+    {
         id: "tieude",
         label: same("Tiểu Đệ"),
         description: {

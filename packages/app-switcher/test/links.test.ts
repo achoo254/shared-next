@@ -20,6 +20,7 @@ describe("appSwitcherLinks", () => {
 		expect(ids(links)).toEqual([
 			"webnhanh",
 			"chat",
+			"hanhtrinh",
 			"tieude",
 			"scribe",
 			"tunelo",
@@ -32,6 +33,7 @@ describe("appSwitcherLinks", () => {
 		expect(links.map((link) => link.href)).toEqual([
 			"https://webnhanh.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://chat.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
+			"https://hanhtrinh.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://tieude.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://scribe.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://tunnel.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
@@ -42,6 +44,7 @@ describe("appSwitcherLinks", () => {
 			"https://auth.hoandat.com/account?utm_source=localman&utm_medium=app_switcher",
 		]);
 		expect(links.map((link) => link.group)).toEqual([
+			"tools",
 			"tools",
 			"tools",
 			"tools",
@@ -64,6 +67,7 @@ describe("appSwitcherLinks", () => {
 		expect(ids(links)).toEqual([
 			"webnhanh",
 			"chat",
+			"hanhtrinh",
 			"tieude",
 			"scribe",
 			"tunelo",
@@ -78,6 +82,9 @@ describe("appSwitcherLinks", () => {
 		);
 		expect(links[1]?.href).toBe(
 			"https://chat.example.org/?utm_source=localman&utm_medium=app_switcher",
+		);
+		expect(links[2]?.href).toBe(
+			"https://hanhtrinh.example.org/?utm_source=localman&utm_medium=app_switcher",
 		);
 	});
 
@@ -113,15 +120,17 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
+			"tools",
 			"fun",
 			"fun",
 			"fun",
 			"learn",
 			undefined,
 		]);
-		expect(ids([...APP_SWITCHER_CATALOG]).slice(0, 3)).toEqual([
+		expect(ids([...APP_SWITCHER_CATALOG]).slice(0, 4)).toEqual([
 			"webnhanh",
 			"chat",
+			"hanhtrinh",
 			"tieude",
 		]);
 	});

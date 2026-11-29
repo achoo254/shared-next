@@ -19,6 +19,7 @@ describe("crossSellSuggestion", () => {
 		).toEqual({
 			webnhanh: "kb",
 			chat: "clip",
+			hanhtrinh: "webnhanh",
 			tieude: "webnhanh",
 			scribe: "webnhanh",
 			localman: "webnhanh",

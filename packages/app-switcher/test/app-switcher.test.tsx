@@ -72,6 +72,7 @@ describe("AppSwitcher", () => {
 		expect(links.map((link) => link.textContent)).toEqual([
 			"Web NhanhSuggestedA website from a template, published at its own address.",
 			"ChatFast messaging with searchable history and bots.",
+			"Hành TrìnhYour career memory: jobs, income, skills and the years ahead.",
 			"Tiểu ĐệAn AI bot that does small writing jobs for free.",
 			"LocalmanMock APIs and an API client in your browser.",
 			"TuneloYour tunnels in the browser.",

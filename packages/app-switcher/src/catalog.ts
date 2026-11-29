@@ -32,6 +32,7 @@ export type AppSwitcherEntryId =
 	| "clip"
 	| "chuanho"
 	| "tieude"
+	| "hanhtrinh"
 	| "account";
 
 /** The three kinds of app, in the order the switcher lists them. */
@@ -80,6 +81,18 @@ export const APP_SWITCHER_CATALOG: readonly AppSwitcherCatalogEntry[] = [
 			"zh-CN": "快速聊天，可搜索历史消息并使用机器人。",
 		},
 		hostTemplate: "chat.{domain}",
+		path: "/",
+		group: "tools",
+	},
+	{
+		id: "hanhtrinh",
+		label: same("Hành Trình"),
+		description: {
+			en: "Your career memory: jobs, income, skills and the years ahead.",
+			vi: "Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
+			"zh-CN": "你的职业记忆库：工作、收入、技能和未来几年的计划。",
+		},
+		hostTemplate: "hanhtrinh.{domain}",
 		path: "/",
 		group: "tools",
 	},
