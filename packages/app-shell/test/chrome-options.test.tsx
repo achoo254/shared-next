@@ -15,7 +15,7 @@ import {
 } from "../src/index.js";
 
 const BRAND: ShellBrand = {
-	appName: "Clip",
+	appName: "Scribe",
 	domain: "hoandat.com",
 	markSrc: "/brand/mark-64.webp",
 };
@@ -97,7 +97,7 @@ describe("account slot", () => {
 			/>,
 		);
 		expect(document.querySelector('[data-id="public-sign-in"]')).toBeNull();
-		expect(byDataId("public-header").textContent).toBe("Clip");
+		expect(byDataId("public-header").textContent).toBe("Scribe");
 	});
 
 	it("still shows the pill when the slot is left out", () => {
@@ -142,7 +142,7 @@ describe("account slot", () => {
 
 describe("hideNavOnPhones", () => {
 	const navLinks = [
-		{ href: "/tao", label: "Tạo clip", dataId: "nav-create" },
+		{ href: "/tao", label: "Ghi âm", dataId: "nav-create" },
 		{ href: "/mau", label: "Mẫu", dataId: "nav-templates", current: true },
 	];
 

@@ -75,23 +75,20 @@ describe("AppSwitcher", () => {
 			"Tiểu ĐệAn AI bot that does small writing jobs for free.",
 			"LocalmanMock APIs and an API client in your browser.",
 			"TuneloYour tunnels in the browser.",
-			"Tử ViYour 12-palace horoscope chart and a fortune stick every day, just for fun.",
-			"ClipShort vertical videos from a template.",
-			"Chùa NhỏTap the wooden fish, light incense, ease up on harsh words.",
 			"Knowledge BaseSuggestedBilingual articles on infrastructure and software engineering to read, search and ask AI.",
 			"Manage your accountSign-in, devices and app access.",
 		]);
 		expect(links[0]?.getAttribute("href")).toBe(
 			"https://chat.hoandat.com/?utm_source=scribe&utm_medium=app_switcher",
 		);
-		expect(links[8]?.getAttribute("href")).toBe(
+		expect(links[5]?.getAttribute("href")).toBe(
 			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=scribe",
 		);
-		// The apps sit under three group headings, in this order.
+		// The apps sit under two group headings, in this order.
 		const headings = within(panel())
 			.getAllByRole("presentation")
 			.map((heading) => heading.textContent);
-		expect(headings).toEqual(["Tools", "Entertainment", "Learning"]);
+		expect(headings).toEqual(["Tools", "Learning"]);
 		expect(within(panel()).queryByText(/developers/i)).toBeNull();
 		expect(document.activeElement).toBe(links[0]);
 	});
@@ -102,7 +99,7 @@ describe("AppSwitcher", () => {
 		const headings = within(panel())
 			.getAllByRole("presentation")
 			.map((heading) => heading.textContent);
-		expect(headings).toEqual(["Tools", "Entertainment"]);
+		expect(headings).toEqual(["Tools"]);
 		const links = within(panel()).getAllByRole("link");
 		expect(links.at(-1)?.textContent).toBe(
 			"Manage your accountSign-in, devices and app access.",
@@ -254,11 +251,11 @@ describe("AppSwitcher", () => {
 });
 
 describe("AppSwitcher suggestion", () => {
-	const HIDE = "Hide suggestion: Clip";
+	const HIDE = "Hide suggestion: Knowledge Base";
 
 	function suggestedRow(): HTMLElement {
-		const row = panel().querySelector<HTMLElement>('li[data-entry="clip"]');
-		if (!row) throw new Error("no Clip row");
+		const row = panel().querySelector<HTMLElement>('li[data-entry="kb"]');
+		if (!row) throw new Error("no Knowledge Base row");
 		return row;
 	}
 
@@ -271,7 +268,7 @@ describe("AppSwitcher suggestion", () => {
 		]);
 		const link = within(suggestedRow()).getByRole("link");
 		expect(link.getAttribute("href")).toBe(
-			"https://clip.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
+			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
 		);
 		expect(link.hasAttribute("data-suggested")).toBe(true);
 		expect(within(panel()).getAllByRole("button")).toHaveLength(1);
@@ -286,7 +283,7 @@ describe("AppSwitcher suggestion", () => {
 		const link = within(suggestedRow()).getByRole("link");
 		expect(document.activeElement).toBe(link);
 		expect(link.getAttribute("href")).toBe(
-			"https://clip.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
+			"https://kb.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 		);
 		expect(panel().open).toBe(true);
 
@@ -297,7 +294,7 @@ describe("AppSwitcher suggestion", () => {
 	});
 
 	it("shows a new suggestion after another one was hidden", () => {
-		localStorage.setItem("sn-app-switcher:hidden-suggestion", "clip");
+		localStorage.setItem("sn-app-switcher:hidden-suggestion", "chat");
 		const { button } = setup({ current: "scribe" });
 		fireEvent.click(button);
 		expect(

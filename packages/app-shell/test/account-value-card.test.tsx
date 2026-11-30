@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AccountValueCard, type ShellBrand } from "../src/index.js";
 
 const BRAND: ShellBrand = {
-	appName: "Tử Vi",
+	appName: "Scribe",
 	domain: "hoandat.com",
 	markSrc: "/brand/mark-64.webp",
 };

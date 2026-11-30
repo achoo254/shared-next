@@ -2,9 +2,9 @@
  * The apps one account signs in to, in the order the switcher lists them.
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
- * root domain, given by the caller. Entries come in three groups, Tools,
- * Entertainment and Learning, each under its own heading. Tử Vi and
- * Tiểu Đệ are listed but do not show the switcher themselves.
+ * root domain, given by the caller. Entries come in two groups, Tools and
+ * Learning, each under its own heading. Tiểu Đệ and Hành Trình are listed
+ * but do not show the switcher themselves.
  * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
  * once it shows the switcher; the Learning heading then has no app under
  * it and is left out.
@@ -19,8 +19,8 @@ export const APP_SWITCHER_APP_IDS = [
     "localman",
     "tunelo",
 ];
-/** The three kinds of app, in the order the switcher lists them. */
-export const APP_SWITCHER_GROUPS = ["tools", "fun", "learn"];
+/** The kinds of app, in the order the switcher lists them. */
+export const APP_SWITCHER_GROUPS = ["tools", "learn"];
 function same(text) {
     return { en: text, vi: text, "zh-CN": text };
 }
@@ -96,42 +96,6 @@ export const APP_SWITCHER_CATALOG = [
         hostTemplate: "tunnel.{domain}",
         path: "/",
         group: "tools",
-    },
-    {
-        id: "tuvi",
-        label: same("Tử Vi"),
-        description: {
-            en: "Your 12-palace horoscope chart and a fortune stick every day, just for fun.",
-            vi: "Lập lá số 12 cung và xin quẻ mỗi ngày, xem cho vui.",
-            "zh-CN": "排出你的十二宫命盘，每天求一支签，娱乐参考。",
-        },
-        hostTemplate: "tuvi.{domain}",
-        path: "/",
-        group: "fun",
-    },
-    {
-        id: "clip",
-        label: same("Clip"),
-        description: {
-            en: "Short vertical videos from a template.",
-            vi: "Video dọc ngắn làm từ mẫu có sẵn.",
-            "zh-CN": "用模板制作竖屏短视频。",
-        },
-        hostTemplate: "clip.{domain}",
-        path: "/",
-        group: "fun",
-    },
-    {
-        id: "chuanho",
-        label: same("Chùa Nhỏ"),
-        description: {
-            en: "Tap the wooden fish, light incense, ease up on harsh words.",
-            vi: "Gõ mõ, thắp hương, bớt khẩu nghiệp cho tâm bớt lag.",
-            "zh-CN": "敲木鱼、点香，少说伤人的话，让心静一静。",
-        },
-        hostTemplate: "chuanho.{domain}",
-        path: "/",
-        group: "fun",
     },
     {
         id: "kb",

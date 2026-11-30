@@ -19,7 +19,7 @@ export declare const CROSS_SELL_FALLBACK = "kb";
 export declare const CROSS_SELL_PAIRS: Readonly<Partial<Record<CrossSellAppId, CrossSellAppId>>>;
 /**
  * The app suggested to the users of `origin` (a catalog id such as
- * `tuvi`); an unknown or missing origin gets the fallback.
+ * `chat`); an unknown or missing origin gets the fallback.
  */
 export declare function crossSellSuggestion(origin: string | undefined): CrossSellAppId;
 /**

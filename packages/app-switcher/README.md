@@ -4,8 +4,8 @@ The app switcher of the *-next products: a 9-dot button that opens a list of the
 signs in to, then the account page. One sign-in at the IdP covers every app, so a click lands the user in the
 other app without signing in again.
 
-- **Static catalog** (`APP_SWITCHER_CATALOG`): the apps in three groups, each under its own heading (`group` on each
-  link): Tools (Chat, Hành Trình, Tiểu Đệ, Scribe, Localman, Tunelo), Entertainment (Tử Vi, Clip, Chùa Nhỏ) and Learning (Knowledge
+- **Static catalog** (`APP_SWITCHER_CATALOG`): the apps in two groups, each under its own heading (`group` on each
+  link): Tools (Chat, Hành Trình, Tiểu Đệ, Scribe, Localman, Tunelo) and Learning (Knowledge
   Base), then the account page (`auth.<domain>/account`), every host under the one root domain the app passes. Labels and one-line descriptions in `en`, `vi`
   and `zh-CN`. `locale` takes any BCP 47 tag, matched by language and case-insensitively (`vi-VN` -> `vi`,
   `zh` or `zh-*` -> `zh-CN`); any other language falls back to English.
@@ -69,8 +69,7 @@ It throws when `current` is not a catalog app or `domain` is not a root domain.
 ## Suggested app (cross-sell)
 
 `src/cross-sell.ts` holds the one pairing table of the ecosystem: each app suggests one other app to its users
-(Tử Vi -> Clip, Chat -> Clip, Clip -> Tử Vi,
-Knowledge Base -> Chat, Chùa Nhỏ -> Tử Vi, any other app -> Knowledge Base). Two places read
+(Knowledge Base -> Chat, any other app -> Knowledge Base). Two places read
 it, so they always agree:
 
 - **The switcher** marks the suggested app with a small "Suggested" badge ("Gợi ý", "推荐") and tags its link

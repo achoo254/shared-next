@@ -55,10 +55,7 @@ describe("dist", () => {
 				"https://scribe.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://localman.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://tunnel.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://tuvi.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://clip.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
-				"https://chuanho.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://kb.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
+				"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
 				"https://auth.hoandat.com/account?utm_source=chat&utm_medium=app_switcher",
 			],
 			css: true,
@@ -69,7 +66,7 @@ describe("dist", () => {
 		const loaded = JSON.parse(
 			node(`
 				const mod = await import("@achoo254/app-switcher/cross-sell");
-				process.stdout.write(JSON.stringify({ keys: Object.keys(mod).sort(), tuvi: mod.crossSellSuggestion("tuvi") }));
+				process.stdout.write(JSON.stringify({ keys: Object.keys(mod).sort(), chat: mod.crossSellSuggestion("chat") }));
 			`),
 		);
 		expect(loaded).toEqual({
@@ -80,7 +77,7 @@ describe("dist", () => {
 				"crossSellHref",
 				"crossSellSuggestion",
 			],
-			tuvi: "clip",
+			chat: "kb",
 		});
 		const source = readFileSync(
 			new URL("../dist/cross-sell.js", import.meta.url),

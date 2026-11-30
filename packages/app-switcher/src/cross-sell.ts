@@ -23,11 +23,7 @@ export const CROSS_SELL_FALLBACK = "kb" satisfies CrossSellAppId;
 export const CROSS_SELL_PAIRS: Readonly<
 	Partial<Record<CrossSellAppId, CrossSellAppId>>
 > = {
-	tuvi: "clip",
-	chat: "clip",
-	clip: "tuvi",
 	kb: "chat",
-	chuanho: "tuvi",
 };
 
 function isPaired(origin: string): origin is keyof typeof CROSS_SELL_PAIRS {
@@ -36,7 +32,7 @@ function isPaired(origin: string): origin is keyof typeof CROSS_SELL_PAIRS {
 
 /**
  * The app suggested to the users of `origin` (a catalog id such as
- * `tuvi`); an unknown or missing origin gets the fallback.
+ * `chat`); an unknown or missing origin gets the fallback.
  */
 export function crossSellSuggestion(
 	origin: string | undefined,

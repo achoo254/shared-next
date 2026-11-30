@@ -7,18 +7,14 @@ export const CROSS_SELL_FALLBACK = "kb";
  * itself; the fallback's own entry keeps it from suggesting itself.
  */
 export const CROSS_SELL_PAIRS = {
-    tuvi: "clip",
-    chat: "clip",
-    clip: "tuvi",
     kb: "chat",
-    chuanho: "tuvi",
 };
 function isPaired(origin) {
     return Object.hasOwn(CROSS_SELL_PAIRS, origin);
 }
 /**
  * The app suggested to the users of `origin` (a catalog id such as
- * `tuvi`); an unknown or missing origin gets the fallback.
+ * `chat`); an unknown or missing origin gets the fallback.
  */
 export function crossSellSuggestion(origin) {
     if (origin !== undefined && isPaired(origin)) {

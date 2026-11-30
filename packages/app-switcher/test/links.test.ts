@@ -23,9 +23,6 @@ describe("appSwitcherLinks", () => {
 			"tieude",
 			"scribe",
 			"tunelo",
-			"tuvi",
-			"clip",
-			"chuanho",
 			"kb",
 			"account",
 		]);
@@ -35,9 +32,6 @@ describe("appSwitcherLinks", () => {
 			"https://tieude.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://scribe.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://tunnel.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://tuvi.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://clip.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://chuanho.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://auth.hoandat.com/account?utm_source=localman&utm_medium=app_switcher",
 		]);
@@ -47,9 +41,6 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
-			"fun",
-			"fun",
-			"fun",
 			"learn",
 			undefined,
 		]);
@@ -67,9 +58,6 @@ describe("appSwitcherLinks", () => {
 			"tieude",
 			"scribe",
 			"tunelo",
-			"tuvi",
-			"clip",
-			"chuanho",
 			"kb",
 			"account",
 		]);
@@ -79,7 +67,7 @@ describe("appSwitcherLinks", () => {
 		expect(links[1]?.href).toBe(
 			"https://hanhtrinh.example.org/?utm_source=localman&utm_medium=app_switcher",
 		);
-		expect(links[8]?.href).toBe(
+		expect(links[5]?.href).toBe(
 			"https://kb.example.org/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 		);
 	});
@@ -107,7 +95,7 @@ describe("appSwitcherLinks", () => {
 		},
 	);
 
-	it("lists the apps in three groups: tools, entertainment, learning", () => {
+	it("lists the apps in two groups: tools, learning", () => {
 		const groups = APP_SWITCHER_CATALOG.map((entry) => entry.group);
 		expect(groups).toEqual([
 			"tools",
@@ -116,9 +104,6 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
-			"fun",
-			"fun",
-			"fun",
 			"learn",
 			undefined,
 		]);

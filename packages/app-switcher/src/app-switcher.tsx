@@ -62,7 +62,6 @@ const BUTTON_LABEL: LocalizedText = {
 /** Heading above the first app of each group. */
 const GROUP_HEADING: Readonly<Record<AppSwitcherGroup, LocalizedText>> = {
 	tools: { en: "Tools", vi: "Công cụ", "zh-CN": "工具" },
-	fun: { en: "Entertainment", vi: "Giải trí", "zh-CN": "娱乐" },
 	learn: { en: "Learning", vi: "Học tập", "zh-CN": "学习" },
 };
 

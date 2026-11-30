@@ -143,7 +143,7 @@ ký như header. App tự quyết lúc hiện; gói không giữ trạng thái �
 ### Header trên điện thoại: giữ nguyên tên app
 
 Dưới 480 px header chỉ đủ chỗ cho dấu, **trọn tên app**, nhiều nhất một link ngắn và nút đăng nhập hoặc một control tài
-khoản. Có hơn thế thì tên app bị cắt (Clip ở 390 px với hai link và "Đăng xuất"). Khi đó chọn một trong hai:
+khoản. Có hơn thế thì tên app bị cắt (ví dụ ở 390 px với hai link và "Đăng xuất"). Khi đó chọn một trong hai:
 
 - `hideOnPhones: true` trên từng link: link đó ẩn dưới 480 px (như 0.2).
 - `hideNavOnPhones` trên `PublicPage`: ẩn cả dãy link của header dưới 480 px, và footer hiện lại chúng trong hàng link
@@ -167,8 +167,7 @@ accountSlot={
 }
 ```
 
-- `shell-topbar-link` trên `<button>` đã bỏ viền, nền và margin mặc định của nút: app xoá CSS reset riêng (Tử Vi, Clip
-  đang có `topbar-button`).
+- `shell-topbar-link` trên `<button>` đã bỏ viền, nền và margin mặc định của nút: app xoá CSS reset riêng của nút.
 - `shell-topbar-form` (`display: contents`) để form không chen thêm hộp vào hàng header.
 - Chữ phụ chỉ hiện từ 480 px (ví dụ tên người dùng): thêm class `shell-hide-phone`.
 - `accountSlot={null}`: không hiện gì ở chỗ đó (đăng nhập chưa cấu hình trên server), thay cho `<></>`. Bỏ trống
@@ -182,7 +181,7 @@ Localman) thay cho link giả `#feedback`. Trên trang server không có React, 
 trong file script của trang.
 
 `footerNote`: một dòng chữ nhỏ của app dưới hàng link (`<p class="shell-foot-note" data-id="foot-note">`), ví dụ "Nội
-dung mang tính giải trí, tham khảo" của Tử Vi.
+dung chỉ để tham khảo".
 
 `PublicPage` tự đặt link "Bỏ qua tới nội dung" (en "Skip to content", zh-CN "跳到主要内容") đầu trang, chỉ hiện khi
 người dùng bàn phím tab tới, trỏ tới `<main id="main" tabindex="-1">`. App không tự đặt skip link hay bọc body trong
