@@ -19,7 +19,6 @@ describe("crossSellSuggestion", () => {
 		).toEqual({
 			chat: "kb",
 			hanhtrinh: "kb",
-			tieude: "kb",
 			scribe: "kb",
 			localman: "kb",
 			tunelo: "kb",

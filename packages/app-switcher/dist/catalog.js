@@ -3,8 +3,8 @@
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
  * root domain, given by the caller. Entries come in two groups, Tools and
- * Learning, each under its own heading. Tiểu Đệ and Hành Trình are listed
- * but do not show the switcher themselves.
+ * Learning, each under its own heading. Hành Trình is listed but does not
+ * show the switcher itself.
  * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
  * once it shows the switcher; the Learning heading then has no app under
  * it and is left out.
@@ -46,18 +46,6 @@ export const APP_SWITCHER_CATALOG = [
             "zh-CN": "私密的职业记忆库：工作、收入、技能和未来几年的计划，由你自己的 AI 通过 MCP 帮你记录。",
         },
         hostTemplate: "hanhtrinh.{domain}",
-        path: "/",
-        group: "tools",
-    },
-    {
-        id: "tieude",
-        label: same("Tiểu Đệ"),
-        description: {
-            en: "An AI guide that points you to the free app that fits, with easy guides.",
-            vi: "Bot AI chỉ bạn app miễn phí hợp với việc cần làm, kèm cẩm nang dễ hiểu.",
-            "zh-CN": "AI 向导：为你推荐合适的免费应用，并附上简明指南。",
-        },
-        hostTemplate: "tieude.{domain}",
         path: "/",
         group: "tools",
     },

@@ -5,7 +5,7 @@ signs in to, then the account page. One sign-in at the IdP covers every app, so 
 other app without signing in again.
 
 - **Static catalog** (`APP_SWITCHER_CATALOG`): the apps in two groups, each under its own heading (`group` on each
-  link): Tools (Chat, Hành Trình, Tiểu Đệ, Scribe, Localman, Tunelo) and Learning (Knowledge
+  link): Tools (Chat, Hành Trình, Scribe, Localman, Tunelo) and Learning (Knowledge
   Base), then the account page (`auth.<domain>/account`), every host under the one root domain the app passes. Labels and one-line descriptions in `en`, `vi`
   and `zh-CN`. `locale` takes any BCP 47 tag, matched by language and case-insensitively (`vi-VN` -> `vi`,
   `zh` or `zh-*` -> `zh-CN`); any other language falls back to English.

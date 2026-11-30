@@ -3,8 +3,8 @@
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
  * root domain, given by the caller. Entries come in two groups, Tools and
- * Learning, each under its own heading. Tiểu Đệ and Hành Trình are listed
- * but do not show the switcher themselves.
+ * Learning, each under its own heading. Hành Trình is listed but does not
+ * show the switcher itself.
  * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
  * once it shows the switcher; the Learning heading then has no app under
  * it and is left out.
@@ -16,7 +16,7 @@ export type AppSwitcherLocale = (typeof APP_SWITCHER_LOCALES)[number];
 export declare const APP_SWITCHER_APP_IDS: readonly ["chat", "kb", "scribe", "localman", "tunelo"];
 export type AppSwitcherAppId = (typeof APP_SWITCHER_APP_IDS)[number];
 /** Every entry of the list: the apps by group, then the account page. */
-export type AppSwitcherEntryId = AppSwitcherAppId | "tieude" | "hanhtrinh" | "account";
+export type AppSwitcherEntryId = AppSwitcherAppId | "hanhtrinh" | "account";
 /** The kinds of app, in the order the switcher lists them. */
 export declare const APP_SWITCHER_GROUPS: readonly ["tools", "learn"];
 export type AppSwitcherGroup = (typeof APP_SWITCHER_GROUPS)[number];

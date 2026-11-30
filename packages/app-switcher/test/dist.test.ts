@@ -51,7 +51,6 @@ describe("dist", () => {
 			keys: Object.keys(srcIndex).sort(),
 			links: [
 				"https://hanhtrinh.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://tieude.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://scribe.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://localman.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://tunnel.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
