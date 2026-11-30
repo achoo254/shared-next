@@ -1,0 +1,60 @@
+{
+	"name": "@achoo254/support-card",
+	"version": "0.1.0",
+	"description": "Support card of the *-next products: a small quiet card on an app's guest intro page inviting a voluntary coffee, linking to the one support page under the root domain, as a React component and as an HTML string with its stylesheet",
+	"type": "module",
+	"engines": {
+		"node": ">=22.12"
+	},
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./html": {
+			"types": "./dist/html.d.ts",
+			"default": "./dist/html.js"
+		},
+		"./support-card.css": "./dist/support-card.css",
+		"./package.json": "./package.json"
+	},
+	"files": ["dist", "README.md", "LICENSE"],
+	"sideEffects": ["*.css"],
+	"scripts": {
+		"build": "node --eval \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node --eval \"require('node:fs').copyFileSync('src/support-card.css','dist/support-card.css')\" && node --eval \"require('node:fs').copyFileSync('../../LICENSE','LICENSE')\"",
+		"typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.browser.json",
+		"test": "vitest run --maxWorkers=2"
+	},
+	"peerDependencies": {
+		"@achoo254/brand": ">=0.3.0 <1",
+		"react": "^19.0.0"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@achoo254/brand": "workspace:*",
+		"@testing-library/dom": "10.4.2",
+		"@testing-library/react": "16.3.3",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"jsdom": "26.1.0",
+		"react": "19.3.0",
+		"react-dom": "19.3.0"
+	},
+	"license": "MIT",
+	"author": "achoo254",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/achoo254/shared-next.git",
+		"directory": "packages/support-card"
+	},
+	"homepage": "https://github.com/achoo254/shared-next/tree/main/packages/support-card#readme",
+	"bugs": {
+		"url": "https://github.com/achoo254/shared-next/issues"
+	},
+	"keywords": ["react", "support-card"]
+}

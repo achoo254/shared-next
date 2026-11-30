@@ -12,6 +12,8 @@ có README riêng:
 - [`@achoo254/app-shell`](packages/app-shell/README.md): khung giao diện chung của trang chưa đăng nhập (header,
   thẻ đăng nhập, footer, nút đổi ngôn ngữ và giao diện), cookie lựa chọn dùng chung `hd_lang`/`hd_theme` và
   `tokens.css`.
+- [`@achoo254/support-card`](packages/support-card/README.md): thẻ nhỏ "mời ly cà phê" trên trang giới thiệu cho
+  khách của mỗi app, dẫn tới trang ủng hộ chung trên tên miền gốc (component React, chuỗi HTML cho trang tĩnh, stylesheet).
 
 ## Quyết định
 

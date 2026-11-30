@@ -5,6 +5,7 @@ dist/
 !packages/capacitor-system-auth/dist/
 !packages/app-switcher/dist/
 !packages/app-shell/dist/
+!packages/support-card/dist/
 coverage/
 *.tsbuildinfo
 .DS_Store
