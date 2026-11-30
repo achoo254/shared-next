@@ -70,12 +70,12 @@ describe("AppSwitcher", () => {
 		expect(screen.getByRole("dialog", { name: "Apps" })).toBe(panel());
 		const links = within(panel()).getAllByRole("link");
 		expect(links.map((link) => link.textContent)).toEqual([
-			"ChatFast messaging with searchable history and bots.",
-			"Hành TrìnhYour career memory: jobs, income, skills and the years ahead.",
-			"Tiểu ĐệAn AI bot that does small writing jobs for free.",
-			"LocalmanMock APIs and an API client in your browser.",
-			"TuneloYour tunnels in the browser.",
-			"Knowledge BaseSuggestedBilingual articles on infrastructure and software engineering to read, search and ask AI.",
+			"ChatMessaging, group chats and bots; your Telegram and Zalo chats in one place, and the AI on your own machine at hand.",
+			"Hành TrìnhYour private career memory: jobs, income, skills and plans for the years ahead, kept up by your own AI over MCP.",
+			"Tiểu ĐệAn AI guide that points you to the free app that fits, with easy guides.",
+			"LocalmanMock APIs and send test requests right in your browser.",
+			"TuneloPut an app running on localhost on the internet with one command.",
+			"Knowledge BaseSuggestedA bilingual English–Vietnamese library on infrastructure and software engineering: read without an account, write your own articles, ask AI with your own key.",
 			"Manage your accountSign-in, devices and app access.",
 		]);
 		expect(links[0]?.getAttribute("href")).toBe(

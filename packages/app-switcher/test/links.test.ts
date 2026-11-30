@@ -130,7 +130,7 @@ describe("appSwitcherLinks", () => {
 			id: "hanhtrinh",
 			label: "Hành Trình",
 			description:
-				"Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
+				"Kho trí nhớ sự nghiệp riêng tư: công việc, thu nhập, kỹ năng và kế hoạch các năm tới, AI của bạn ghi giúp qua MCP.",
 		});
 	});
 
@@ -162,7 +162,7 @@ describe("appSwitcherLinks", () => {
 			locale: "vi-VN",
 		});
 		expect(first?.description).toBe(
-			"Kho trí nhớ sự nghiệp: công việc, thu nhập, kỹ năng và kế hoạch.",
+			"Kho trí nhớ sự nghiệp riêng tư: công việc, thu nhập, kỹ năng và kế hoạch các năm tới, AI của bạn ghi giúp qua MCP.",
 		);
 	});
 
