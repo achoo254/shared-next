@@ -4,15 +4,14 @@ The app switcher of the *-next products: a 9-dot button that opens a list of the
 signs in to, then the account page. One sign-in at the IdP covers every app, so a click lands the user in the
 other app without signing in again.
 
-- **Static catalog** (`APP_SWITCHER_CATALOG`): the apps in two groups, each under its own heading (`group` on each
-  link): Tools (Chat, Hành Trình, Scribe, Localman, Tunelo) and Learning (Knowledge
-  Base), then the account page (`auth.<domain>/account`), every host under the one root domain the app passes. Labels and one-line descriptions in `en`, `vi`
+- **Static catalog** (`APP_SWITCHER_CATALOG`): the apps under a group heading (`group` on each link; only Tools
+  today: Chat, Hành Trình, Scribe, Localman, Tunelo; a group with no app to list shows no heading), then the account page (`auth.<domain>/account`), every host under the one root domain the app passes. Labels and one-line descriptions in `en`, `vi`
   and `zh-CN`. `locale` takes any BCP 47 tag, matched by language and case-insensitively (`vi-VN` -> `vi`,
   `zh` or `zh-*` -> `zh-CN`); any other language falls back to English.
 - **`appSwitcherLinks(options)`**: the list as plain data (no React, no DOM).
 - **`<AppSwitcher/>`**: the button and its popover, in React 19.
 
-No image file is fetched: each app shows its AI-drawn mark (64 px WebP, from `assets/marks/`; AI-generated (OpenAI gpt-image; Knowledge Base's rendered with Chromium from its vector app icon in kb-next) for the hoandat ecosystem; owned by hoandat, all rights reserved (not CC0), outside this package's MIT licence) as a
+No image file is fetched: each app shows its AI-drawn mark (64 px WebP, from `assets/marks/`; AI-generated (OpenAI gpt-image) for the hoandat ecosystem; owned by hoandat, all rights reserved (not CC0), outside this package's MIT licence) as a
 `data:` URI. The marks sit in their own module, loaded with a dynamic `import()` when the button is first hovered,
 focused or opened, so the app's bundler puts them in a separate chunk outside its startup JavaScript; until then a
 box of the same size holds each place. The button's 9 dots are inline SVG, and the styles ship as a stylesheet the app
@@ -69,7 +68,7 @@ It throws when `current` is not a catalog app or `domain` is not a root domain.
 ## Suggested app (cross-sell)
 
 `src/cross-sell.ts` holds the one pairing table of the ecosystem: each app suggests one other app to its users
-(Knowledge Base -> Chat, any other app -> Knowledge Base). Two places read
+(Chat -> Localman, any other app -> Chat). Knowledge Base moved into Chat and is no longer listed. Two places read
 it, so they always agree:
 
 - **The switcher** marks the suggested app with a small "Suggested" badge ("Gợi ý", "推荐") and tags its link

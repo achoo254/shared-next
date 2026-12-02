@@ -17,12 +17,11 @@ describe("crossSellSuggestion", () => {
 		expect(
 			Object.fromEntries(APP_IDS.map((id) => [id, crossSellSuggestion(id)])),
 		).toEqual({
-			chat: "kb",
-			hanhtrinh: "kb",
-			scribe: "kb",
-			localman: "kb",
-			tunelo: "kb",
-			kb: "chat",
+			chat: "localman",
+			hanhtrinh: "chat",
+			scribe: "chat",
+			localman: "chat",
+			tunelo: "chat",
 		});
 	});
 
@@ -49,17 +48,17 @@ describe("crossSellHref", () => {
 	it("tags a link, replacing the tags it had", () => {
 		expect(
 			crossSellHref(
-				"https://kb.hoandat.com/?utm_source=x&page=2",
+				"https://localman.hoandat.com/?utm_source=x&page=2",
 				"chat",
 				"welcome",
 			),
 		).toBe(
-			"https://kb.hoandat.com/?utm_source=cross_sell&page=2&utm_medium=welcome&utm_campaign=chat",
+			"https://localman.hoandat.com/?utm_source=cross_sell&page=2&utm_medium=welcome&utm_campaign=chat",
 		);
 	});
 
 	it("throws on a relative link", () => {
-		expect(() => crossSellHref("/kb", "chat", "welcome")).toThrow();
+		expect(() => crossSellHref("/localman", "chat", "welcome")).toThrow();
 	});
 });
 
@@ -84,8 +83,8 @@ describe("appSwitcherLinks suggestion", () => {
 			suggest: false,
 		});
 		expect(links.some((link) => link.suggested)).toBe(false);
-		expect(links.find((link) => link.id === "kb")?.href).toBe(
-			"https://kb.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
+		expect(links.find((link) => link.id === "localman")?.href).toBe(
+			"https://localman.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 		);
 	});
 });

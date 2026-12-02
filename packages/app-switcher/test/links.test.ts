@@ -22,15 +22,13 @@ describe("appSwitcherLinks", () => {
 			"hanhtrinh",
 			"scribe",
 			"tunelo",
-			"kb",
 			"account",
 		]);
 		expect(links.map((link) => link.href)).toEqual([
-			"https://chat.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
+			"https://chat.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://hanhtrinh.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://scribe.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
 			"https://tunnel.hoandat.com/?utm_source=localman&utm_medium=app_switcher",
-			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 			"https://auth.hoandat.com/account?utm_source=localman&utm_medium=app_switcher",
 		]);
 		expect(links.map((link) => link.group)).toEqual([
@@ -38,7 +36,6 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
-			"learn",
 			undefined,
 		]);
 	});
@@ -54,17 +51,13 @@ describe("appSwitcherLinks", () => {
 			"hanhtrinh",
 			"scribe",
 			"tunelo",
-			"kb",
 			"account",
 		]);
 		expect(links[0]?.href).toBe(
-			"https://chat.example.org/?utm_source=localman&utm_medium=app_switcher",
+			"https://chat.example.org/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 		);
 		expect(links[1]?.href).toBe(
 			"https://hanhtrinh.example.org/?utm_source=localman&utm_medium=app_switcher",
-		);
-		expect(links[4]?.href).toBe(
-			"https://kb.example.org/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=localman",
 		);
 	});
 
@@ -91,7 +84,7 @@ describe("appSwitcherLinks", () => {
 		},
 	);
 
-	it("lists the apps in two groups: tools, learning", () => {
+	it("lists every app under the Tools group, the account page under none", () => {
 		const groups = APP_SWITCHER_CATALOG.map((entry) => entry.group);
 		expect(groups).toEqual([
 			"tools",
@@ -99,7 +92,6 @@ describe("appSwitcherLinks", () => {
 			"tools",
 			"tools",
 			"tools",
-			"learn",
 			undefined,
 		]);
 		expect(ids([...APP_SWITCHER_CATALOG]).slice(0, 3)).toEqual([

@@ -52,9 +52,8 @@ describe("dist", () => {
 			links: [
 				"https://hanhtrinh.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
 				"https://scribe.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://localman.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
+				"https://localman.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
 				"https://tunnel.hoandat.com/?utm_source=chat&utm_medium=app_switcher",
-				"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=app_switcher&utm_campaign=chat",
 				"https://auth.hoandat.com/account?utm_source=chat&utm_medium=app_switcher",
 			],
 			css: true,
@@ -76,7 +75,7 @@ describe("dist", () => {
 				"crossSellHref",
 				"crossSellSuggestion",
 			],
-			chat: "kb",
+			chat: "localman",
 		});
 		const source = readFileSync(
 			new URL("../dist/cross-sell.js", import.meta.url),

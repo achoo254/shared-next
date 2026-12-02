@@ -2,23 +2,21 @@
  * The apps one account signs in to, in the order the switcher lists them.
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
- * root domain, given by the caller. Entries come in two groups, Tools and
- * Learning, each under its own heading. Hành Trình is listed but does not
- * show the switcher itself.
- * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
- * once it shows the switcher; the Learning heading then has no app under
- * it and is left out.
+ * root domain, given by the caller. Entries sit under group headings
+ * (only Tools today); a group with no app left after `current` is taken
+ * out shows no heading. Hành Trình is listed but does not show the
+ * switcher itself.
  */
 /** Locales the labels are written in. */
 export declare const APP_SWITCHER_LOCALES: readonly ["en", "vi", "zh-CN"];
 export type AppSwitcherLocale = (typeof APP_SWITCHER_LOCALES)[number];
 /** Apps that show the switcher (the value of `current`). */
-export declare const APP_SWITCHER_APP_IDS: readonly ["chat", "kb", "scribe", "localman", "tunelo"];
+export declare const APP_SWITCHER_APP_IDS: readonly ["chat", "scribe", "localman", "tunelo"];
 export type AppSwitcherAppId = (typeof APP_SWITCHER_APP_IDS)[number];
 /** Every entry of the list: the apps by group, then the account page. */
 export type AppSwitcherEntryId = AppSwitcherAppId | "hanhtrinh" | "account";
 /** The kinds of app, in the order the switcher lists them. */
-export declare const APP_SWITCHER_GROUPS: readonly ["tools", "learn"];
+export declare const APP_SWITCHER_GROUPS: readonly ["tools"];
 export type AppSwitcherGroup = (typeof APP_SWITCHER_GROUPS)[number];
 export type LocalizedText = Readonly<Record<AppSwitcherLocale, string>>;
 export interface AppSwitcherCatalogEntry {

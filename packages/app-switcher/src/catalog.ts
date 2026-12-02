@@ -2,12 +2,10 @@
  * The apps one account signs in to, in the order the switcher lists them.
  * Static on purpose: the IdP has no public catalog API, and the strict CSP
  * of Chat and Scribe blocks requests to it. Every app lives under the same
- * root domain, given by the caller. Entries come in two groups, Tools and
- * Learning, each under its own heading. Hành Trình is listed but does not
- * show the switcher itself.
- * Knowledge Base (`kb`) is a main app: it can pass itself as `current`
- * once it shows the switcher; the Learning heading then has no app under
- * it and is left out.
+ * root domain, given by the caller. Entries sit under group headings
+ * (only Tools today); a group with no app left after `current` is taken
+ * out shows no heading. Hành Trình is listed but does not show the
+ * switcher itself.
  */
 
 /** Locales the labels are written in. */
@@ -17,7 +15,6 @@ export type AppSwitcherLocale = (typeof APP_SWITCHER_LOCALES)[number];
 /** Apps that show the switcher (the value of `current`). */
 export const APP_SWITCHER_APP_IDS = [
 	"chat",
-	"kb",
 	"scribe",
 	"localman",
 	"tunelo",
@@ -28,7 +25,7 @@ export type AppSwitcherAppId = (typeof APP_SWITCHER_APP_IDS)[number];
 export type AppSwitcherEntryId = AppSwitcherAppId | "hanhtrinh" | "account";
 
 /** The kinds of app, in the order the switcher lists them. */
-export const APP_SWITCHER_GROUPS = ["tools", "learn"] as const;
+export const APP_SWITCHER_GROUPS = ["tools"] as const;
 export type AppSwitcherGroup = (typeof APP_SWITCHER_GROUPS)[number];
 
 export type LocalizedText = Readonly<Record<AppSwitcherLocale, string>>;
@@ -113,19 +110,6 @@ export const APP_SWITCHER_CATALOG: readonly AppSwitcherCatalogEntry[] = [
 		hostTemplate: "tunnel.{domain}",
 		path: "/",
 		group: "tools",
-	},
-	{
-		id: "kb",
-		label: same("Knowledge Base"),
-		description: {
-			en: "A bilingual English–Vietnamese library on infrastructure and software engineering: read without an account, write your own articles, ask AI with your own key.",
-			vi: "Kho kiến thức song ngữ Anh – Việt về hạ tầng và kỹ thuật phần mềm: đọc không cần tài khoản, tự viết bài, hỏi AI bằng key riêng.",
-			"zh-CN":
-				"英越双语的基础设施与软件工程知识库：无需账号即可阅读，可自己写文章，用自己的密钥向 AI 提问。",
-		},
-		hostTemplate: "kb.{domain}",
-		path: "/",
-		group: "learn",
 	},
 	{
 		id: "account",
